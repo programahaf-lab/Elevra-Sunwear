@@ -43,8 +43,60 @@
       margin: 0 auto;
     }
 
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 14px 0 0;
+    }
+
+    .nav-shell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 36px rgba(60, 33, 18, 0.08);
+    }
+
+    .brand-mark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links a:hover {
+      background: rgba(216, 110, 45, 0.08);
+      color: var(--accent-dark);
+    }
+
     .hero {
-      padding: 48px 0 24px;
+      padding: 24px 0 24px;
     }
 
     .hero-card {
@@ -101,6 +153,63 @@
       line-height: 1.65;
       font-size: 16px;
       margin-bottom: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 110, 45, 0.2);
+      background: rgba(216, 110, 45, 0.06);
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .hero-notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .hero-note {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(216, 110, 45, 0.07);
+      border: 1px solid rgba(216, 110, 45, 0.12);
+      text-align: left;
+    }
+
+    .hero-note strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .hero-note span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
     }
 
     .hero-visual {
@@ -168,6 +277,68 @@
       font-size: clamp(28px, 4vw, 42px);
       letter-spacing: -0.03em;
       margin-bottom: 8px;
+    }
+
+    .section-head p {
+      max-width: 52ch;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-panel {
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto -20% -50% 45%;
+      height: 220px;
+      background: radial-gradient(circle, rgba(216, 110, 45, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+
+    .feature-panel h3 {
+      margin-bottom: 12px;
+    }
+
+    .feature-panel p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .feature-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .feature-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(25, 21, 18, 0.04);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .grid {
@@ -379,10 +550,6 @@
       margin-bottom: 0;
     }
 
-    .product-cta-row {
-      margin-top: 14px;
-    }
-
     .product-card__footer {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -470,12 +637,20 @@
     }
 
     @media (max-width: 1080px) {
+      .nav-shell {
+        border-radius: 26px;
+      }
+
       .hero {
         padding-top: 28px;
       }
 
       .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .split-grid {
+        grid-template-columns: 1fr;
       }
 
       .hero-card {
@@ -488,6 +663,10 @@
 
       .hero-copy {
         padding-bottom: 24px;
+      }
+
+      .hero-notes {
+        max-width: none;
       }
     }
 
@@ -509,6 +688,21 @@
         max-width: none;
       }
 
+      .site-nav {
+        padding-top: 10px;
+      }
+
+      .nav-shell {
+        padding: 14px;
+        border-radius: 24px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
       .section {
         padding: 18px 0 28px;
       }
@@ -527,6 +721,11 @@
         margin-bottom: 20px;
       }
 
+      .section-head p {
+        font-size: 14px;
+        margin-top: 8px;
+      }
+
       .product-art {
         height: 272px;
       }
@@ -542,6 +741,20 @@
 
       .card-cta {
         padding-top: 10px;
+      }
+
+      .hero-actions,
+      .feature-links {
+        width: 100%;
+      }
+
+      .hero-actions a,
+      .feature-links a {
+        width: 100%;
+      }
+
+      .hero-notes {
+        grid-template-columns: 1fr;
       }
 
       .footer-card .cta {
@@ -570,6 +783,14 @@
 
       .hero-copy p {
         font-size: 15px;
+      }
+
+      .hero-actions {
+        margin-top: 18px;
+      }
+
+      .hero-note {
+        padding: 12px 14px;
       }
 
       .section-head {
@@ -667,13 +888,47 @@
   </style>
 </head>
 <body>
-  <header class="hero">
+  <nav class="site-nav">
+    <div class="container">
+      <div class="nav-shell">
+        <a class="brand-mark" href="#inicio">Elevra Sunwear</a>
+        <div class="nav-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#colecao">Colecao</a>
+          <a href="#esportivo">Estilo esportivo</a>
+          <a href="#casual">Estilo casual</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
     <div class="container">
       <div class="hero-card">
         <div class="hero-copy">
           <span class="eyebrow">Catalogo 2026</span>
           <h1>Elevra Sunwear</h1>
-          <p>Oculos com linguagem premium acessivel para looks casuais, praia, rotina urbana e lifestyle esportivo leve.</p>
+          <p>Uma vitrine de oculos com linguagem premium acessivel, mistura de atitude esportiva e leitura casual para dias de sol, cidade e movimento.</p>
+          <div class="hero-actions">
+            <a class="cta" href="#colecao">Ver colecao</a>
+            <a class="cta-secondary" href="https://wa.me/5519988206341?text=Oi%2C%20vim%20pelo%20site%20da%20Elevra.">Chamar no WhatsApp</a>
+          </div>
+          <div class="hero-notes">
+            <div class="hero-note">
+              <strong>Selecao</strong>
+              <span>Modelos com impacto visual forte e proposta comercial direta.</span>
+            </div>
+            <div class="hero-note">
+              <strong>Estilo</strong>
+              <span>Entre o esportivo, o casual e a composicao fashion urbana.</span>
+            </div>
+            <div class="hero-note">
+              <strong>Atendimento</strong>
+              <span>Contato rapido pelo WhatsApp para tirar duvida e fechar pedido.</span>
+            </div>
+          </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <div class="hero-glasses">
@@ -695,17 +950,18 @@
   </header>
 
   <main>
-    <section class="section">
+    <section class="section" id="colecao">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="eyebrow">Modelos em destaque</span>
             <h2>Catalogo de Produtos</h2>
           </div>
+          <p>Uma selecao enxuta para apresentar o estilo da Elevra com mais clareza visual, leitura comercial direta e navegação simples por imagem.</p>
         </div>
 
         <div class="grid">
-          <article class="card">
+          <article class="card" id="versace">
             <div class="card-shell">
               <div class="product-art">
                 <div class="gallery-nav" aria-hidden="true">
@@ -744,7 +1000,7 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" id="radar-ev">
             <div class="card-shell">
             <div class="product-art">
               <div class="gallery-nav" aria-hidden="true">
@@ -803,7 +1059,7 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" id="plantaris-black">
             <div class="card-shell">
             <div class="product-art">
               <div class="gallery-nav" aria-hidden="true">
@@ -846,7 +1102,7 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" id="oculos-esportivo">
             <div class="card-shell">
             <div class="product-art">
               <div class="gallery-nav" aria-hidden="true">
@@ -885,7 +1141,7 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" id="juliete">
             <div class="card-shell">
             <div class="product-art">
               <div class="gallery-nav" aria-hidden="true">
@@ -921,6 +1177,123 @@
             </div>
             <div class="card-cta">
               <a class="cta" href="https://wa.me/5519988206341?text=Oi%2C%20quero%20o%20modelo%20Juliete.">Quero este</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="esportivo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Estilo esportivo</span>
+            <h2>Linhas com energia, velocidade e presenca</h2>
+          </div>
+          <p>Para quem gosta de visual tecnico, armações marcantes e uma leitura de movimento que funciona do treino ao uso casual.</p>
+        </div>
+        <div class="split-grid">
+          <article class="feature-panel">
+            <span class="tag">Performance</span>
+            <h3>Radar Ev e Óculos esportivo</h3>
+            <p>Os modelos esportivos da vitrine carregam uma leitura mais agressiva e moderna, com presença visual forte para bike, corrida, pedal e rotina outdoor.</p>
+            <div class="feature-links">
+              <a href="#radar-ev">Ver Radar Ev</a>
+              <a href="#oculos-esportivo">Ver Óculos esportivo</a>
+            </div>
+          </article>
+          <article class="feature-panel">
+            <span class="tag">Fashion sport</span>
+            <h3>Versace e Juliete</h3>
+            <p>Mesmo quando o apelo é fashion, a Elevra trabalha linhas envolventes e lentes de personalidade, que conversam bem com o universo esportivo urbano.</p>
+            <div class="feature-links">
+              <a href="#versace">Ver Versace</a>
+              <a href="#juliete">Ver Juliete</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="casual">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Estilo casual</span>
+            <h2>Modelos para cidade, passeio e rotina</h2>
+          </div>
+          <p>Uma leitura mais versátil, com equilibrio entre impacto visual e uso facil no dia a dia, sem perder a identidade de marca.</p>
+        </div>
+        <div class="split-grid">
+          <article class="feature-panel">
+            <span class="tag">Lifestyle</span>
+            <h3>Plantaris Black</h3>
+            <p>Uma entrada mais discreta, boa para quem prefere presença controlada, acabamento limpo e um visual que conversa com roupa casual e rotina urbana.</p>
+            <div class="feature-links">
+              <a href="#plantaris-black">Ver Plantaris Black</a>
+            </div>
+          </article>
+          <article class="feature-panel">
+            <span class="tag">Curadoria</span>
+            <h3>Casual com apelo de sol e rua</h3>
+            <p>Juliete e Versace puxam a vitrine para um lado mais ousado, mas continuam funcionando em praia, passeio e composicoes casuais com atitude.</p>
+            <div class="feature-links">
+              <a href="#juliete">Ver Juliete</a>
+              <a href="#versace">Ver Versace</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Sobre</span>
+            <h2>Uma vitrine enxuta, com cara de marca</h2>
+          </div>
+          <p>A Elevra Sunwear trabalha uma proposta visual de premium acessivel, misturando atitude, versatilidade e modelos com apelo forte para venda por conversa.</p>
+        </div>
+        <div class="split-grid">
+          <article class="feature-panel">
+            <span class="tag">Identidade</span>
+            <h3>Moda, rua e sol</h3>
+            <p>A leitura da marca combina referencias urbanas, esportivas e casuais. A ideia nao e competir por excesso de tecnicidade, e sim por presenca visual, desejo e facilidade de compra.</p>
+          </article>
+          <article class="feature-panel">
+            <span class="tag">Atendimento</span>
+            <h3>Compra direta e simples</h3>
+            <p>O site funciona como vitrine. O fechamento acontece de forma pratica no WhatsApp, com atendimento rapido para indicar modelo, confirmar disponibilidade e finalizar o pedido.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Contato</span>
+            <h2>Fale com a Elevra</h2>
+          </div>
+          <p>Se quiser ver mais fotos, confirmar valor, disponibilidade ou pedir indicação de modelo, o canal principal de atendimento é o WhatsApp.</p>
+        </div>
+        <div class="split-grid">
+          <article class="feature-panel">
+            <span class="tag">WhatsApp</span>
+            <h3>Atendimento rapido</h3>
+            <p>Chame a Elevra para receber atendimento direto, tirar duvidas e fechar seu pedido com mais facilidade.</p>
+            <div class="hero-actions" style="justify-content:flex-start; margin-top:0;">
+              <a class="cta" href="https://wa.me/5519988206341?text=Oi%2C%20vim%20pelo%20site%20da%20Elevra.">Abrir WhatsApp</a>
+            </div>
+          </article>
+          <article class="feature-panel">
+            <span class="tag">Instagram</span>
+            <h3>@elevrasunwear</h3>
+            <p>Veja a vitrine da marca, acompanhe novos modelos e use o Instagram como ponto de descoberta antes da conversa de compra.</p>
+            <div class="feature-links">
+              <a href="https://www.instagram.com/elevrasunwear/" target="_blank" rel="noreferrer">Abrir Instagram</a>
             </div>
           </article>
         </div>

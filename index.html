@@ -2,14 +2,1375 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=./catalogo-elevra.html">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elevra Sunwear</title>
-  <script>
-    window.location.replace('./catalogo-elevra.html');
-  </script>
+  <title>Catalogo Elevra Sunwear</title>
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --paper: rgba(255, 255, 255, 0.9);
+      --paper-strong: #fffdf9;
+      --ink: #191512;
+      --muted: #645c56;
+      --line: rgba(25, 21, 18, 0.1);
+      --accent: #d86e2d;
+      --accent-soft: #f4d6bf;
+      --accent-dark: #9b4a18;
+      --shadow: 0 18px 50px rgba(60, 33, 18, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(216, 110, 45, 0.18), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(155, 74, 24, 0.08), transparent 24%),
+        linear-gradient(135deg, #fbf8f3 0%, #f6f1ea 45%, #efe6dc 100%);
+      font-family: Arial, Helvetica, sans-serif;
+      min-width: 320px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 14px 0 0;
+    }
+
+    .nav-shell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 36px rgba(60, 33, 18, 0.08);
+    }
+
+    .brand-mark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links a:hover {
+      background: rgba(216, 110, 45, 0.08);
+      color: var(--accent-dark);
+    }
+
+    .hero {
+      padding: 24px 0 24px;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr);
+      gap: 24px;
+      align-items: stretch;
+      background: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      padding: 42px 42px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3, h4, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      max-width: 9ch;
+      margin-bottom: 18px;
+    }
+
+    .hero-copy p {
+      max-width: 48ch;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 16px;
+      margin-bottom: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 110, 45, 0.2);
+      background: rgba(216, 110, 45, 0.06);
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .hero-notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .hero-note {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(216, 110, 45, 0.07);
+      border: 1px solid rgba(216, 110, 45, 0.12);
+      text-align: left;
+    }
+
+    .hero-note strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .hero-note span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .hero-visual {
+      min-height: 400px;
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(244, 214, 191, 0.9), transparent 18%),
+        radial-gradient(circle at 70% 25%, rgba(216, 110, 45, 0.28), transparent 22%),
+        linear-gradient(160deg, #261c18 0%, #5b4332 52%, #ad7b56 100%);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .hero-visual::before,
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+    }
+
+    .hero-visual::before {
+      width: 240px;
+      height: 240px;
+      top: 48px;
+      right: 54px;
+    }
+
+    .hero-visual::after {
+      width: 420px;
+      height: 420px;
+      bottom: -110px;
+      left: -70px;
+    }
+
+    .hero-glasses {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    .hero-glasses svg {
+      width: min(420px, 100%);
+      height: auto;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.32));
+    }
+
+    .section {
+      padding: 24px 0 36px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 24px;
+      min-width: 0;
+    }
+
+    .section-head h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      max-width: 52ch;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-panel {
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto -20% -50% 45%;
+      height: 220px;
+      background: radial-gradient(circle, rgba(216, 110, 45, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+
+    .feature-panel h3 {
+      margin-bottom: 12px;
+    }
+
+    .feature-panel p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .feature-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .feature-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(25, 21, 18, 0.04);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .card-shell {
+      background: var(--paper-strong);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-art {
+      height: 256px;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(216, 110, 45, 0.18), rgba(216, 110, 45, 0.03)),
+        linear-gradient(135deg, #faf5ef 0%, #efe2d6 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 14px 12px;
+    }
+
+    .product-gallery {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(100% - 20px);
+      gap: 12px;
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(155, 74, 24, 0.45) transparent;
+      scroll-behavior: smooth;
+    }
+
+    .product-gallery::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .product-gallery::-webkit-scrollbar-thumb {
+      background: rgba(155, 74, 24, 0.45);
+      border-radius: 999px;
+    }
+
+    .product-shot {
+      position: relative;
+      scroll-snap-align: start;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background:
+        linear-gradient(180deg, rgba(216, 110, 45, 0.08), rgba(216, 110, 45, 0.02)),
+        linear-gradient(135deg, #fffaf4 0%, #f0e1d2 100%);
+      height: 100%;
+    }
+
+    .product-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .product-shot span {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: inline-block;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(25, 21, 18, 0.58);
+      color: #fff;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .product-shot .shot-count {
+      left: auto;
+      right: 10px;
+      bottom: 10px;
+    }
+
+    .product-shot.is-placeholder {
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at top, rgba(216, 110, 45, 0.16), transparent 40%),
+        linear-gradient(135deg, #fcf8f2 0%, #eee0d2 100%);
+    }
+
+    .placeholder-copy {
+      text-align: center;
+      color: var(--accent-dark);
+    }
+
+    .placeholder-copy strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .placeholder-copy small {
+      display: block;
+      max-width: 18ch;
+      margin: 0 auto;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 12px;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      pointer-events: none;
+    }
+
+    .gallery-button {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--accent-dark);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transition: transform 120ms ease, opacity 120ms ease, background 120ms ease;
+    }
+
+    .gallery-button:hover {
+      transform: translateY(-1px);
+      background: #fff;
+    }
+
+    .gallery-button:disabled,
+    .gallery-button.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gallery-button svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .product-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(216, 110, 45, 0.1);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+
+    h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+      min-height: 68px;
+      margin-bottom: 0;
+    }
+
+    .product-card__footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .price-block {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .price-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .price {
+      font-size: 26px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      min-height: 28px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 124px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(216, 110, 45, 0.22);
+      flex: 0 0 auto;
+    }
+
+    .card-cta {
+      padding-top: 12px;
+    }
+
+    .card-cta .cta {
+      width: 100%;
+    }
+
+    .footer {
+      padding: 8px 0 56px;
+    }
+
+    .footer-card {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      background: #1f1814;
+      color: #f7ede4;
+      border-radius: 28px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-card p {
+      color: rgba(247, 237, 228, 0.76);
+      margin-bottom: 0;
+    }
+
+    .footer-card .cta {
+      background: #f0a972;
+      color: #241912;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-shell {
+        border-radius: 26px;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 300px;
+      }
+
+      .hero-copy {
+        padding-bottom: 24px;
+      }
+
+      .hero-notes {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 20px, 1160px);
+      }
+
+      .hero {
+        padding: 18px 0 18px;
+      }
+
+      .hero-copy {
+        padding: 26px 22px 24px;
+      }
+
+      h1 {
+        font-size: clamp(34px, 10vw, 48px);
+        max-width: none;
+      }
+
+      .site-nav {
+        padding-top: 10px;
+      }
+
+      .nav-shell {
+        padding: 14px;
+        border-radius: 24px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .section {
+        padding: 18px 0 28px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .section-head,
+      .footer-card {
+        display: block;
+      }
+
+      .section-head {
+        margin-bottom: 20px;
+      }
+
+      .section-head p {
+        font-size: 14px;
+        margin-top: 8px;
+      }
+
+      .product-art {
+        height: 272px;
+      }
+
+      .product-gallery {
+        grid-auto-columns: 100%;
+        gap: 10px;
+      }
+
+      .cta {
+        width: 100%;
+      }
+
+      .card-cta {
+        padding-top: 10px;
+      }
+
+      .hero-actions,
+      .feature-links {
+        width: 100%;
+      }
+
+      .hero-actions a,
+      .feature-links a {
+        width: 100%;
+      }
+
+      .hero-notes {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-card .cta {
+        display: inline-flex;
+        margin-top: 16px;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: calc(100% - 16px);
+      }
+
+      .hero-visual {
+        min-height: 220px;
+      }
+
+      .hero-copy {
+        padding: 22px 18px 20px;
+      }
+
+      .eyebrow {
+        margin-bottom: 14px;
+      }
+
+      .hero-copy p {
+        font-size: 15px;
+      }
+
+      .hero-actions {
+        margin-top: 18px;
+      }
+
+      .hero-note {
+        padding: 12px 14px;
+      }
+
+      .section-head {
+        margin-bottom: 16px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(24px, 7vw, 32px);
+        margin-bottom: 0;
+      }
+
+      .card-shell {
+        border-radius: 22px;
+      }
+
+      .product-art {
+        height: 248px;
+        padding: 10px 10px 8px;
+      }
+
+      .product-body {
+        padding: 16px 14px 18px;
+      }
+
+      .tag {
+        font-size: 10px;
+        margin-bottom: 10px;
+      }
+
+      h3 {
+        font-size: 19px;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        min-height: 0;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .product-card__footer {
+        padding-top: 14px;
+      }
+
+      .price-label {
+        font-size: 11px;
+      }
+
+      .price {
+        font-size: 24px;
+        min-height: 24px;
+      }
+
+      .cta {
+        min-height: 42px;
+        min-width: 0;
+        font-size: 13px;
+        padding: 11px 14px;
+      }
+
+      .gallery-nav {
+        padding: 0 8px;
+      }
+
+      .gallery-button {
+        width: 34px;
+        height: 34px;
+      }
+
+      .product-shot span {
+        bottom: 8px;
+        font-size: 9px;
+        padding: 6px 8px;
+      }
+
+      .product-shot .shot-count {
+        right: 8px;
+      }
+
+      .footer {
+        padding-bottom: 28px;
+      }
+
+      .footer-card {
+        border-radius: 22px;
+        padding: 18px 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .product-art {
+        height: 224px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <p><a href="./catalogo-elevra.html">Abrir catalogo Elevra Sunwear</a></p>
+  <nav class="site-nav">
+    <div class="container">
+      <div class="nav-shell">
+        <a class="brand-mark" href="#inicio">Elevra Sunwear</a>
+        <div class="nav-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#colecao">Colecao</a>
+          <a href="#esportivo">Estilo esportivo</a>
+          <a href="#casual">Estilo casual</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">Catalogo 2026</span>
+          <h1>Elevra Sunwear</h1>
+          <p>Uma vitrine de oculos com linguagem premium acessivel, mistura de atitude esportiva e leitura casual para dias de sol, cidade e movimento.</p>
+          <div class="hero-actions">
+            <a class="cta" href="#colecao">Ver colecao</a>
+            <a class="cta-secondary" href="https://wa.me/5519988206341?text=Oi%2C%20vim%20pelo%20site%20da%20Elevra.">Chamar no WhatsApp</a>
+          </div>
+          <div class="hero-notes">
+            <div class="hero-note">
+              <strong>Selecao</strong>
+              <span>Modelos com impacto visual forte e proposta comercial direta.</span>
+            </div>
+            <div class="hero-note">
+              <strong>Estilo</strong>
+              <span>Entre o esportivo, o casual e a composicao fashion urbana.</span>
+            </div>
+            <div class="hero-note">
+              <strong>Atendimento</strong>
+              <span>Contato rapido pelo WhatsApp para tirar duvida e fechar pedido.</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-glasses">
+            <svg viewBox="0 0 640 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M118 174C118 142 143 116 174 116H228C259 116 284 142 284 174V184C284 217 258 244 225 244H177C144 244 118 217 118 184V174Z" fill="#1B1715"/>
+              <path d="M356 174C356 142 381 116 412 116H466C497 116 522 142 522 174V184C522 217 496 244 463 244H415C382 244 356 217 356 184V174Z" fill="#1B1715"/>
+              <path d="M104 178H70C57 178 46 167 46 154C46 141 57 130 70 130H118" stroke="#D9B694" stroke-width="14" stroke-linecap="round"/>
+              <path d="M536 178H570C583 178 594 167 594 154C594 141 583 130 570 130H522" stroke="#D9B694" stroke-width="14" stroke-linecap="round"/>
+              <path d="M284 154H356" stroke="#D9B694" stroke-width="14" stroke-linecap="round"/>
+              <path d="M174 118C199 92 259 94 284 120" stroke="#3D2E24" stroke-width="8" stroke-linecap="round"/>
+              <path d="M412 118C437 92 497 94 522 120" stroke="#3D2E24" stroke-width="8" stroke-linecap="round"/>
+              <path d="M130 160C136 138 154 124 176 124H226C250 124 270 140 274 164C261 171 245 176 228 176H168C154 176 141 171 130 160Z" fill="#5A4436" fill-opacity="0.28"/>
+              <path d="M368 160C374 138 392 124 414 124H464C488 124 508 140 512 164C499 171 483 176 466 176H406C392 176 379 171 368 160Z" fill="#5A4436" fill-opacity="0.28"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="colecao">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Modelos em destaque</span>
+            <h2>Catalogo de Produtos</h2>
+          </div>
+          <p>Uma selecao enxuta para apresentar o estilo da Elevra com mais clareza visual, leitura comercial direta e navegação simples por imagem.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card" id="versace">
+            <div class="card-shell">
+              <div class="product-art">
+                <div class="gallery-nav" aria-hidden="true">
+                  <button class="gallery-button gallery-button--prev" type="button" aria-label="Imagem anterior">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="gallery-button gallery-button--next" type="button" aria-label="Próxima imagem">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+                <div class="product-gallery">
+                  <div class="product-shot">
+                    <img src="imagens/Versace/WhatsApp Image 2026-03-25 at 20.18.47.jpeg" alt="Versace foto 1" loading="lazy">
+                    <span class="shot-count">1/2</span>
+                  </div>
+                  <div class="product-shot">
+                    <img src="imagens/Versace/WhatsApp Image 2026-03-25 at 20.18.47 (1).jpeg" alt="Versace foto 2" loading="lazy">
+                    <span class="shot-count">2/2</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-body">
+                <span class="tag">Fashion</span>
+                <h3>Versace</h3>
+                <p class="subtitle">Visual marcante com pegada esportiva e acabamento de presença. Um modelo para quem gosta de compor looks mais ousados, com perfil moderno e linha envolvente.</p>
+                <div class="product-card__footer">
+                  <div class="price-block">
+                    <div class="price-label">Preco</div>
+                    <div class="price">R$ 120,00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-cta">
+              <a class="cta" href="https://wa.me/5519988206341?text=Oi%2C%20quero%20o%20modelo%20Versace.">Quero este</a>
+            </div>
+          </article>
+
+          <article class="card" id="radar-ev">
+            <div class="card-shell">
+            <div class="product-art">
+              <div class="gallery-nav" aria-hidden="true">
+                <button class="gallery-button gallery-button--prev" type="button" aria-label="Imagem anterior">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="gallery-button gallery-button--next" type="button" aria-label="Próxima imagem">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="product-gallery">
+                <div class="product-shot">
+                  <img src="imagens/Radar Ev/WhatsApp Image 2026-03-25 at 20.18.51 (1).jpeg" alt="Radar Ev foto 1" loading="lazy">
+                  <span class="shot-count">1/7</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Radar Ev/WhatsApp Image 2026-03-25 at 20.18.51 (2).jpeg" alt="Radar Ev foto 2" loading="lazy">
+                  <span class="shot-count">2/7</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Radar Ev/WhatsApp Image 2026-03-25 at 20.18.52.jpeg" alt="Radar Ev foto 3" loading="lazy">
+                  <span class="shot-count">3/7</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Radar Ev/WhatsApp Image 2026-03-25 at 20.18.52 (1).jpeg" alt="Radar Ev foto 4" loading="lazy">
+                  <span class="shot-count">4/7</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Radar Ev/WhatsApp Image 2026-03-25 at 20.18.52 (2).jpeg" alt="Radar Ev foto 5" loading="lazy">
+                  <span class="shot-count">5/7</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Radar Ev/WhatsApp Image 2026-03-25 at 20.18.52 (3).jpeg" alt="Radar Ev foto 6" loading="lazy">
+                  <span class="shot-count">6/7</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Radar Ev/WhatsApp Image 2026-03-25 at 20.18.53.jpeg" alt="Radar Ev foto 7" loading="lazy">
+                  <span class="shot-count">7/7</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-body">
+              <span class="tag">Esportivo</span>
+              <h3>Radar Ev</h3>
+              <p class="subtitle">Modelo de impacto visual forte, com lente ampla e design dinâmico. Ideal para quem busca um óculos com estética performance e presença mais agressiva no rosto.</p>
+              <div class="product-card__footer">
+                <div class="price-block">
+                  <div class="price-label">Preco</div>
+                  <div class="price">R$ 99,00</div>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="card-cta">
+              <a class="cta" href="https://wa.me/5519988206341?text=Oi%2C%20quero%20o%20modelo%20Radar%20Ev.">Quero este</a>
+            </div>
+          </article>
+
+          <article class="card" id="plantaris-black">
+            <div class="card-shell">
+            <div class="product-art">
+              <div class="gallery-nav" aria-hidden="true">
+                <button class="gallery-button gallery-button--prev" type="button" aria-label="Imagem anterior">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="gallery-button gallery-button--next" type="button" aria-label="Próxima imagem">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="product-gallery">
+                <div class="product-shot">
+                  <img src="imagens/Plantaris Black/WhatsApp Image 2026-03-25 at 20.18.48.jpeg" alt="Plantaris Black foto 1" loading="lazy">
+                  <span class="shot-count">1/3</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Plantaris Black/WhatsApp Image 2026-03-25 at 20.18.48 (1).jpeg" alt="Plantaris Black foto 2" loading="lazy">
+                  <span class="shot-count">2/3</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Plantaris Black/WhatsApp Image 2026-03-25 at 20.18.48 (2).jpeg" alt="Plantaris Black foto 3" loading="lazy">
+                  <span class="shot-count">3/3</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-body">
+              <span class="tag">Lifestyle</span>
+              <h3>Plantaris Black</h3>
+              <p class="subtitle">Um visual mais discreto e versátil, com acabamento preto e proposta casual. Combina com rotina urbana e entrega uma estética limpa, fácil de usar em diferentes ocasiões.</p>
+              <div class="product-card__footer">
+                <div class="price-block">
+                  <div class="price-label">Preco</div>
+                  <div class="price">R$ 120,00</div>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="card-cta">
+              <a class="cta" href="https://wa.me/5519988206341?text=Oi%2C%20quero%20o%20modelo%20Plantaris%20Black.">Quero este</a>
+            </div>
+          </article>
+
+          <article class="card" id="oculos-esportivo">
+            <div class="card-shell">
+            <div class="product-art">
+              <div class="gallery-nav" aria-hidden="true">
+                <button class="gallery-button gallery-button--prev" type="button" aria-label="Imagem anterior">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="gallery-button gallery-button--next" type="button" aria-label="Próxima imagem">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="product-gallery">
+                <div class="product-shot">
+                  <img src="imagens/Óculos esportivo/WhatsApp Image 2026-03-25 at 20.18.49.jpeg" alt="Oculos esportivo foto 1" loading="lazy">
+                  <span class="shot-count">1/2</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Óculos esportivo/WhatsApp Image 2026-03-25 at 20.18.49 (1).jpeg" alt="Oculos esportivo foto 2" loading="lazy">
+                  <span class="shot-count">2/2</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-body">
+              <span class="tag">Performance</span>
+              <h3>Óculos esportivo</h3>
+              <p class="subtitle">Design envolvente com leitura esportiva e visual técnico. Passa sensação de velocidade e firmeza, ideal para quem prefere modelos mais robustos e modernos.</p>
+              <div class="product-card__footer">
+                <div class="price-block">
+                  <div class="price-label">Preco</div>
+                  <div class="price">R$ 99,00</div>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="card-cta">
+              <a class="cta" href="https://wa.me/5519988206341?text=Oi%2C%20quero%20o%20modelo%20%C3%93culos%20esportivo.">Quero este</a>
+            </div>
+          </article>
+
+          <article class="card" id="juliete">
+            <div class="card-shell">
+            <div class="product-art">
+              <div class="gallery-nav" aria-hidden="true">
+                <button class="gallery-button gallery-button--prev" type="button" aria-label="Imagem anterior">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="gallery-button gallery-button--next" type="button" aria-label="Próxima imagem">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="product-gallery">
+                <div class="product-shot">
+                  <img src="imagens/Juliete/WhatsApp Image 2026-03-25 at 20.18.50.jpeg" alt="Juliete foto 1" loading="lazy">
+                  <span class="shot-count">1/2</span>
+                </div>
+                <div class="product-shot">
+                  <img src="imagens/Juliete/WhatsApp Image 2026-03-25 at 20.18.51.jpeg" alt="Juliete foto 2" loading="lazy">
+                  <span class="shot-count">2/2</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-body">
+              <span class="tag">Fashion</span>
+              <h3>Juliete</h3>
+              <p class="subtitle">Modelo de personalidade forte, com lente espelhada quente e armação marcante. Tem um visual icônico, misturando atitude esportiva com apelo casual e estiloso.</p>
+              <div class="product-card__footer">
+                <div class="price-block">
+                  <div class="price-label">Preco</div>
+                  <div class="price">R$ 120,00</div>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="card-cta">
+              <a class="cta" href="https://wa.me/5519988206341?text=Oi%2C%20quero%20o%20modelo%20Juliete.">Quero este</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="esportivo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Estilo esportivo</span>
+            <h2>Linhas com energia, velocidade e presenca</h2>
+          </div>
+          <p>Para quem gosta de visual tecnico, armações marcantes e uma leitura de movimento que funciona do treino ao uso casual.</p>
+        </div>
+        <div class="split-grid">
+          <article class="feature-panel">
+            <span class="tag">Performance</span>
+            <h3>Radar Ev e Óculos esportivo</h3>
+            <p>Os modelos esportivos da vitrine carregam uma leitura mais agressiva e moderna, com presença visual forte para bike, corrida, pedal e rotina outdoor.</p>
+            <div class="feature-links">
+              <a href="#radar-ev">Ver Radar Ev</a>
+              <a href="#oculos-esportivo">Ver Óculos esportivo</a>
+            </div>
+          </article>
+          <article class="feature-panel">
+            <span class="tag">Fashion sport</span>
+            <h3>Versace e Juliete</h3>
+            <p>Mesmo quando o apelo é fashion, a Elevra trabalha linhas envolventes e lentes de personalidade, que conversam bem com o universo esportivo urbano.</p>
+            <div class="feature-links">
+              <a href="#versace">Ver Versace</a>
+              <a href="#juliete">Ver Juliete</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="casual">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Estilo casual</span>
+            <h2>Modelos para cidade, passeio e rotina</h2>
+          </div>
+          <p>Uma leitura mais versátil, com equilibrio entre impacto visual e uso facil no dia a dia, sem perder a identidade de marca.</p>
+        </div>
+        <div class="split-grid">
+          <article class="feature-panel">
+            <span class="tag">Lifestyle</span>
+            <h3>Plantaris Black</h3>
+            <p>Uma entrada mais discreta, boa para quem prefere presença controlada, acabamento limpo e um visual que conversa com roupa casual e rotina urbana.</p>
+            <div class="feature-links">
+              <a href="#plantaris-black">Ver Plantaris Black</a>
+            </div>
+          </article>
+          <article class="feature-panel">
+            <span class="tag">Curadoria</span>
+            <h3>Casual com apelo de sol e rua</h3>
+            <p>Juliete e Versace puxam a vitrine para um lado mais ousado, mas continuam funcionando em praia, passeio e composicoes casuais com atitude.</p>
+            <div class="feature-links">
+              <a href="#juliete">Ver Juliete</a>
+              <a href="#versace">Ver Versace</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Sobre</span>
+            <h2>Uma vitrine enxuta, com cara de marca</h2>
+          </div>
+          <p>A Elevra Sunwear trabalha uma proposta visual de premium acessivel, misturando atitude, versatilidade e modelos com apelo forte para venda por conversa.</p>
+        </div>
+        <div class="split-grid">
+          <article class="feature-panel">
+            <span class="tag">Identidade</span>
+            <h3>Moda, rua e sol</h3>
+            <p>A leitura da marca combina referencias urbanas, esportivas e casuais. A ideia nao e competir por excesso de tecnicidade, e sim por presenca visual, desejo e facilidade de compra.</p>
+          </article>
+          <article class="feature-panel">
+            <span class="tag">Atendimento</span>
+            <h3>Compra direta e simples</h3>
+            <p>O site funciona como vitrine. O fechamento acontece de forma pratica no WhatsApp, com atendimento rapido para indicar modelo, confirmar disponibilidade e finalizar o pedido.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Contato</span>
+            <h2>Fale com a Elevra</h2>
+          </div>
+          <p>Se quiser ver mais fotos, confirmar valor, disponibilidade ou pedir indicação de modelo, o canal principal de atendimento é o WhatsApp.</p>
+        </div>
+        <div class="split-grid">
+          <article class="feature-panel">
+            <span class="tag">WhatsApp</span>
+            <h3>Atendimento rapido</h3>
+            <p>Chame a Elevra para receber atendimento direto, tirar duvidas e fechar seu pedido com mais facilidade.</p>
+            <div class="hero-actions" style="justify-content:flex-start; margin-top:0;">
+              <a class="cta" href="https://wa.me/5519988206341?text=Oi%2C%20vim%20pelo%20site%20da%20Elevra.">Abrir WhatsApp</a>
+            </div>
+          </article>
+          <article class="feature-panel">
+            <span class="tag">Instagram</span>
+            <h3>@elevrasunwear</h3>
+            <p>Veja a vitrine da marca, acompanhe novos modelos e use o Instagram como ponto de descoberta antes da conversa de compra.</p>
+            <div class="feature-links">
+              <a href="https://www.instagram.com/elevrasunwear/" target="_blank" rel="noreferrer">Abrir Instagram</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-card">
+        <div>
+          <h3>Atendimento Elevra Sunwear</h3>
+          <p>WhatsApp: (19) 98820-6341<br>Instagram: @elevrasunwear</p>
+        </div>
+        <a class="cta" href="https://wa.me/5519988206341?text=Oi%2C%20vim%20pelo%20catalogo%20da%20Elevra.">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('.product-shot img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const shot = img.closest('.product-shot');
+        if (!shot || shot.dataset.fallbackApplied === 'true') return;
+        shot.dataset.fallbackApplied = 'true';
+        shot.classList.add('is-placeholder');
+        shot.innerHTML = [
+          '<div class="placeholder-copy">',
+          '<strong>Elevra</strong>',
+          '<small>Imagem do produto indisponivel neste dispositivo.</small>',
+          '</div>'
+        ].join('');
+      });
+    });
+
+    document.querySelectorAll('.card').forEach((card) => {
+      const gallery = card.querySelector('.product-gallery');
+      const prev = card.querySelector('.gallery-button--prev');
+      const next = card.querySelector('.gallery-button--next');
+      if (!gallery || !prev || !next) return;
+
+      const getStep = () => {
+        const shot = gallery.querySelector('.product-shot');
+        if (!shot) return gallery.clientWidth;
+        const gap = parseFloat(getComputedStyle(gallery).columnGap || getComputedStyle(gallery).gap || 0);
+        return shot.getBoundingClientRect().width + gap;
+      };
+
+      const updateButtons = () => {
+        const maxScroll = Math.max(0, gallery.scrollWidth - gallery.clientWidth - 2);
+        const hasOverflow = gallery.scrollWidth > gallery.clientWidth + 4;
+        if (!hasOverflow) {
+          prev.classList.add('is-hidden');
+          next.classList.add('is-hidden');
+          prev.disabled = true;
+          next.disabled = true;
+          return;
+        }
+
+        prev.classList.remove('is-hidden');
+        next.classList.remove('is-hidden');
+        prev.disabled = gallery.scrollLeft <= 2;
+        next.disabled = gallery.scrollLeft >= maxScroll;
+      };
+
+      prev.addEventListener('click', () => {
+        gallery.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+
+      next.addEventListener('click', () => {
+        gallery.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+
+      gallery.addEventListener('scroll', updateButtons, { passive: true });
+      window.addEventListener('resize', updateButtons);
+      updateButtons();
+    });
+  </script>
 </body>
 </html>
